@@ -15,21 +15,24 @@ A production-ready NLP web application built with **Next.js 15 (App Router)** an
 ```
 emotion-ai/
 ├── app/
-│   ├── layout.tsx              # Root HTML & dark theme wrapper
-│   ├── page.tsx                # Hero, text analyzer & architecture sections
+│   ├── layout.tsx              # Root HTML & theme wrapper
+│   ├── page.tsx                # Clean hero & interactive analyzer
 │   └── globals.css             # Tailwind & theme variables
 ├── api/
 │   ├── index.py                # FastAPI inference server & health checks
 │   └── emotion_model.pkl       # Trained ML artifacts (Model, Vectorizer, Stopwords)
 ├── components/
-│   ├── Navbar.tsx              # Brand & live model connectivity status badge
+│   ├── Navbar.tsx              # Clean brand header and links
 │   ├── EmotionAnalyzer.tsx     # Interactive input, presets, and validation
-│   ├── PredictionResult.tsx    # Emotion card, gauge, and probability distribution
+│   ├── PredictionResult.tsx    # Emotion card, meter, and probability distribution
 │   └── ModelArchitecture.tsx   # Comprehensive ML specs & preprocessing pipeline
+├── data/
+│   └── README.md               # Dataset schema and documentation
 ├── lib/
 │   ├── api.ts                  # Typed client for /api/predict and /api/health
 │   ├── emotions.ts             # 6 emotion classes metadata, styling, and presets
 │   └── utils.ts                # Tailwind merge helper
+├── train.txt                   # Complete training dataset (16,000+ labeled rows)
 ├── requirements.txt            # Python dependencies for Vercel
 ├── .python-version             # Python version (3.12)
 ├── vercel.json                 # Vercel serverless function rewrites
@@ -98,11 +101,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. Next.js wil
 
 ---
 
-## 4. API Reference
+## 4. API Reference & cURL Examples
 
 ### Health Check
-- **Endpoint**: `GET /api/health`
-- **Response**:
+```bash
+curl -X GET "http://localhost:3000/api/health"
+```
+**Response**:
 ```json
 {
   "status": "healthy",
@@ -120,15 +125,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. Next.js wil
 }
 ```
 
-### Prediction
-- **Endpoint**: `POST /api/predict`
-- **Request Body**:
-```json
-{
-  "text": "I feel so grateful and happy today!"
-}
+### Emotion Prediction
+```bash
+curl -X POST "http://localhost:3000/api/predict" \
+     -H "Content-Type: application/json" \
+     -d '{"text": "I feel so grateful and happy today!"}'
 ```
-- **Response**:
+**Response**:
 ```json
 {
   "emotion": "joy",
@@ -156,7 +159,7 @@ The application is fully configured for zero-friction Vercel deployment:
    git init
    git add .
    git commit -m "feat: complete Emotion AI Next.js + FastAPI application"
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
+   git remote add origin https://github.com/akshatx03x/Emotion-Prediction-Model.git
    git push -u origin main
    ```
 
@@ -168,4 +171,3 @@ The application is fully configured for zero-friction Vercel deployment:
    - Frontend is available at `https://<your-project>.vercel.app/`
    - Inference API is live at `https://<your-project>.vercel.app/api/predict`
    - Health check is live at `https://<your-project>.vercel.app/api/health`
-
